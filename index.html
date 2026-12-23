@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-show-hu="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguistics Oral Exam — Minden Kérdés 5 Percre Kidolgozva (37 Vizsgakérdés)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: Topic Accordions & All 37 Questions -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" onclick="openOverview()" style="cursor:pointer;" title="Teljes tételsor áttekintése">
+          <div class="brand-icon">🎓</div>
+          <div>
+            <h1 class="brand-title">Linguistics Oral Exam</h1>
+            <p class="brand-subtitle">Minden kérdés külön 5 percre!</p>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close-btn" onclick="toggleMobileSidebar(false)" aria-label="Close menu">✕</button>
+      </div>
+
+      <!-- Mastery Progress & Exam Simulator Card -->
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label">Megtanult kérdések</span>
+          <span id="progress-count" class="progress-count">0 / 37 kérdés</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="sidebar-action-row">
+          <button class="overview-btn" onclick="openOverview()">
+            📋 Teljes Tételsor
+          </button>
+          <button class="roulette-btn" onclick="drawRandomQuestion()">
+            🎲 Húzz 1 Kérdést!
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="global-search"
+          placeholder="Keresés a 37 kérdésben, példákban..."
+          oninput="handleGlobalSearch(this.value)"
+        />
+        <button id="clear-search-btn" class="clear-search-btn hidden" onclick="clearSearch()">✕</button>
+      </div>
+
+      <!-- Topic + Question Tree Navigation -->
+      <nav class="topic-nav" id="topic-nav">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>⌨️ Gyors lapozás: <strong>Alt + ← / →</strong> vagy a felső és alsó <em>Előző / Következő kérdés</em> gombokkal!</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-wrapper">
+      <!-- STICKY TOP TOOLBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open menu">
+            ☰
+          </button>
+          <div class="topbar-quick-pager">
+            <button class="mini-pager-btn" onclick="navigateAdjacentQuestion(-1)" title="Előző kérdés (Alt + Balra)">◀</button>
+            <span id="topbar-counter" class="topbar-counter">1 / 37</span>
+            <button class="mini-pager-btn" onclick="navigateAdjacentQuestion(1)" title="Következő kérdés (Alt + Jobbra)">▶</button>
+          </div>
+          <div class="current-breadcrumb" id="topbar-breadcrumb">
+            Topic 1 • 1. Linguistic Knowledge
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- 5-Minute Oral Exam Timer Widget -->
+          <div class="timer-widget" id="timer-widget">
+            <span class="timer-icon">⏱️</span>
+            <span id="timer-display" class="timer-display">05:00</span>
+            <button id="timer-toggle-btn" class="timer-btn" onclick="toggleTimer()" title="Indítás / Szünet (5 perces szóbeli mérés)">
+              Start
+            </button>
+            <button class="timer-reset-btn" onclick="resetTimer()" title="Időzítő nullázása">↺</button>
+          </div>
+
+          <!-- Hungarian Translations Toggle -->
+          <button id="hu-toggle-btn" class="pill-toggle active" onclick="toggleHungarianHints()" title="Nehéz angol szavak magyar jelentésének megjelenítése / elrejtése">
+            <span>🇭🇺</span>
+            <span id="hu-toggle-label">Magyar: BE</span>
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="theme-toggle-btn" class="icon-btn" onclick="toggleTheme()" title="Világos / Sötét mód váltása">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: FULL SYLLABUS OVERVIEW DASHBOARD ("TELJES TÉTELSOR") -->
+      <section id="overview-view" class="content-container hidden">
+        <div class="overview-hero">
+          <div>
+            <span class="badge-official">Examination topics.docx • 100% Kidolgozva</span>
+            <h2 class="hero-title" style="margin-top:10px;">Teljes Szóbeli Vizsgakérdés-Sor (37 Kérdés)</h2>
+            <p class="hero-summary">
+              Minden topik összes alpontja <strong>külön-külön 5 perces szóbeli feleletre (~550–680 angol szó / kérdés)</strong> van kidolgozva: könnyű angol nyelvezettel, az összes kötelező definícióval, a tanár PDF-jeiben szereplő összes példával és magyar szómagyarázatokkal. Kattints bármelyik kérdésre a tanuláshoz!
+            </p>
+          </div>
+        </div>
+        <div id="overview-grid" class="overview-topics-stack"></div>
+      </section>
+
+      <!-- VIEW 2: SEARCH RESULTS VIEW -->
+      <section id="search-results-view" class="content-container hidden">
+        <div class="search-results-header">
+          <div>
+            <h2 id="search-results-title">Keresési találatok</h2>
+            <p id="search-results-subtitle" class="muted-text"></p>
+          </div>
+          <button class="secondary-btn" onclick="clearSearch()">← Vissza a kérdéshez</button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </section>
+
+      <!-- VIEW 3: ACTIVE INDIVIDUAL QUESTION VIEW -->
+      <main id="question-view" class="content-container">
+        <!-- Sibling Questions Strip within Current Topic -->
+        <div id="topic-sibling-bar" class="topic-sibling-bar"></div>
+
+        <!-- Question Hero Card -->
+        <section class="topic-hero" id="question-hero">
+          <!-- Populated by app.js -->
+        </section>
+
+        <!-- 4 Study Mode Tabs for This Individual Question -->
+        <div class="mode-tabs" role="tablist" aria-label="Question study modes">
+          <button class="mode-tab active" data-tab="notes" onclick="switchTab('notes')">
+            📖 1. Részletes Kidolgozás <span class="tab-sub">(Definíciók & Tanári Példák)</span>
+          </button>
+          <button class="mode-tab" data-tab="script" onclick="switchTab('script')">
+            🎙️ 2. 5-Perces Szóbeli Szöveg <span class="tab-sub">(Kész ~600 szavas felelet)</span>
+          </button>
+          <button class="mode-tab" data-tab="questions" onclick="switchTab('questions')">
+            ❓ 3. Belekérdezések <span class="tab-sub">(Follow-up Q&A)</span>
+          </button>
+          <button class="mode-tab" data-tab="vocab" onclick="switchTab('vocab')">
+            🇭🇺 4. Kérdés Szószedete <span class="tab-sub">(Fontos szavak)</span>
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="tab-panel-notes" class="tab-panel"></div>
+        <div id="tab-panel-script" class="tab-panel hidden"></div>
+        <div id="tab-panel-questions" class="tab-panel hidden"></div>
+        <div id="tab-panel-vocab" class="tab-panel hidden"></div>
+
+        <!-- Bottom Question Pagination ("Lapozgatás kérdésről kérdésre") -->
+        <footer class="topic-pagination" id="question-pagination">
+          <!-- Populated by app.js -->
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- All 37 Official Exam Questions Grouped by Topic -->
+  <script src="q-topic-1.js"></script>
+  <script src="q-topic-2.js"></script>
+  <script src="q-topic-3a.js"></script>
+  <script src="q-topic-3b.js"></script>
+  <script src="q-topic-4.js"></script>
+  <script src="q-topic-5.js"></script>
+  <!-- Optional Bonus PDFs (Lectures 3, 8-10) -->
+  <script src="data-extra.js"></script>
+  <!-- Main Application Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
